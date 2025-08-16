@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Notes Anywhere",
+  "version": "1.0.0",
+  "description": "Floating mini-notepad on any page. Toggle with a shortcut. Autosaves to browser storage.",
+  "permissions": ["storage", "tabs"],
+  "action": {
+    "default_title": "Toggle Quick Notes"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-notes": {
+      "suggested_key": {
+        "default": "Alt+N",
+        "mac": "Option+N"
+      },
+      "description": "Toggle Quick Notes panel"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
